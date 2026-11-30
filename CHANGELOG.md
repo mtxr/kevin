@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/mtxr/kevin/compare/v0.4.0...v0.4.1) (2026-11-30)
+
+
+### Documentation
+
+* **readme:** remove duplicated paragraph about block processes ([#19](https://github.com/mtxr/kevin/issues/19)) ([a746692](https://github.com/mtxr/kevin/commit/a746692f5bddc6c9f0b76a9fb9815895abd94dc2))
+
 ## [0.4.0](https://github.com/mtxr/kevin/compare/v0.3.0...v0.4.0) (2026-11-26)
 
 
