@@ -18,7 +18,7 @@
       packages = forAllSystems (pkgs: rec {
         kevin = pkgs.stdenv.mkDerivation {
           pname = "kevin";
-          version = "0.4.0"; # x-release-please-version
+          version = "0.5.0"; # x-release-please-version
           src = self;
           nativeBuildInputs = [ pkgs.zig_0_17.hook ];
           meta = {
