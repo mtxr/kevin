@@ -1,11 +1,12 @@
 # kevin
 
-**Your README, as a task runner.** kevin turns the Markdown files you already
-write (`README.md`, `tasks.md`, `build.md`) into a CLI: headings become
-commands, code blocks become their scripts, and `kevin --help` is generated
-from the document. A small, dependency-free alternative to `make` and `just`
-for project tasks, in the family of [mask](https://github.com/jacobdeichert/mask)
-and [xc](https://github.com/joerdav/xc), written in Zig.
+**Tasks that people and coding agents read from the same Markdown file.**
+kevin turns the Markdown you already write (`README.md`, `tasks.md`,
+`build.md`) into a CLI: headings become commands and code blocks become their
+scripts. `kevin --explain` shows what a command would run, and
+`kevin --introspect` prints the whole command tree as JSON. A single binary written in Zig, in the family of
+[mask](https://github.com/jacobdeichert/mask) and
+[xc](https://github.com/joerdav/xc); `kevin --from mask|xc` converts their files.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mtxr/kevin/main/install.sh | sh   # macOS, Linux
@@ -110,8 +111,30 @@ To install, write or publish your own, see [PLUGINS.md](PLUGINS.md).
 
 ## Why kevin
 
-- **Docs and commands in one file.** What people read is what runs, so it
-  cannot drift. Humans and coding agents use the same source of truth.
+- **One file for people and agents.** What a person reads in the README is what
+  runs, so docs and commands cannot drift. An agent does not have to parse
+  prose: `kevin --introspect` lists every command, argument, typed flag, dependency
+  and code block, and `kevin --explain <cmd>` shows how a call resolves without
+  running it. Abridged and reflowed, from this repository's own `build.md`:
+
+  ```text
+  $ kevin -f build.md --introspect | jq '.commands[] | select(.name=="build")
+      | {name, description, flags: [.flags[]|{long,choices}], code: .blocks[0].code}'
+  {
+    "name": "build",
+    "description": "Compile kevin into zig-out/bin",
+    "flags": [{"long": "--optimize", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"]}],
+    "code": "zig build -Doptimize=\"${optimize:-Debug}\"\n"
+  }
+  ```
+
+- **Migrating is one command.** `kevin --from mask > tasks.md` and
+  `kevin --from xc -o tasks.md` convert an existing file and list on stderr
+  whatever they could not translate ([details](#migrating-from-mask-or-xc)).
+- **Other files become tasks, safely.** A WebAssembly plugin reads a file such
+  as `package.json` and exposes its scripts as commands. It runs in a sandbox
+  with no network, no filesystem and no processes
+  ([plugins](#extend-it-with-plugins)).
 - **Real CLI ergonomics.** Positional arguments, typed flags (`number`,
   `string`, `boolean`, `choices`, `required`), validation before anything runs,
   and generated `--help`.
@@ -119,13 +142,6 @@ To install, write or publish your own, see [PLUGINS.md](PLUGINS.md).
   job limit (`--jobs`).
 - **Any runtime.** Shell, Node/Bun, TypeScript, Python, Ruby, Lua, PHP and
   PowerShell blocks, several per command, with OS-specific selection.
-- **Easy to inspect.** `kevin --explain <cmd>` shows what would run without
-  running it, and `kevin --introspect` prints the command tree as JSON.
-- **Migration.** `kevin --from mask|xc` converts existing files.
-- **Any format, through plugins.** Sandboxed WebAssembly converters turn other
-  files into tasks, e.g. the scripts of a `package.json`
-  ([plugins](#extend-it-with-plugins)). No network, no filesystem, no
-  processes.
 - **One small binary**, no runtime dependencies: about 1 MB (0.7 MB on Apple
   silicon, 1.1 MB on Linux x86_64).
 
