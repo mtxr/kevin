@@ -203,6 +203,7 @@ coding agent? See [docs/for-agents.md](docs/for-agents.md).
 |---|---|
 | Install script (macOS, Linux) | `curl -fsSL https://raw.githubusercontent.com/mtxr/kevin/main/install.sh \| sh` |
 | [mise](https://mise.jdx.dev) | `mise use -g github:mtxr/kevin` |
+| [Nix](https://nixos.org) | `nix run github:mtxr/kevin` (or `nix profile install github:mtxr/kevin`) |
 | By hand | download an archive from the [latest release](https://github.com/mtxr/kevin/releases/latest) |
 | From source | `zig build` ([below](#from-source)) |
 

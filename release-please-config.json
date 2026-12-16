@@ -20,7 +20,7 @@
     ".": {
       "package-name": "kevin",
       "changelog-path": "CHANGELOG.md",
-      "extra-files": ["build.zig.zon"]
+      "extra-files": ["build.zig.zon", "flake.nix"]
     }
   }
 }
