@@ -89,3 +89,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" out/* --clobber
+
+  homebrew:
+    needs: [release-please, assets]
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name }}
+      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+    steps:
+      - name: Skip without a tap token
+        if: env.TAP_TOKEN == ''
+        run: echo "HOMEBREW_TAP_TOKEN is not set; skipping the Homebrew formula update"
+
+      - name: Update the formula in mtxr/homebrew-tap
+        if: env.TAP_TOKEN != ''
+        run: |
+          set -eu
+          curl -fsSL -o SHA256SUMS "https://github.com/mtxr/kevin/releases/download/$TAG/SHA256SUMS"
+          git clone --depth 1 "https://x-access-token:$TAP_TOKEN@github.com/mtxr/homebrew-tap.git" tap
+          cd tap
+          for target in aarch64-macos x86_64-macos aarch64-linux x86_64-linux; do
+            sum=$(awk -v f="kevin-$TAG-$target.tar.gz" '$2 == f { print $1 }' ../SHA256SUMS)
+            [ -n "$sum" ] || { echo "no checksum for $target in SHA256SUMS" >&2; exit 1; }
+            T=$target SUM=$sum perl -0pi -e 's#download/v[\d.]+/kevin-v[\d.]+-\Q$ENV{T}\E\.tar\.gz"(\s+)sha256 "[0-9a-f]+"#download/$ENV{TAG}/kevin-$ENV{TAG}-$ENV{T}.tar.gz"$1sha256 "$ENV{SUM}"#' Formula/kevin.rb
+          done
+          V="${TAG#v}" perl -pi -e 's/^  version ".*"/  version "$ENV{V}"/' Formula/kevin.rb
+          git diff --quiet && { echo "formula already at $TAG"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "kevin $TAG"
+          git push origin main
