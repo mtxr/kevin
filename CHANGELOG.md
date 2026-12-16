@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/mtxr/kevin/compare/v0.4.0...v0.5.0) (2026-12-16)
+
+
+### Features
+
+* **nix:** add a flake to build and run kevin ([#22](https://github.com/mtxr/kevin/issues/22)) ([29d8c6f](https://github.com/mtxr/kevin/commit/29d8c6f9f1696ec56ae40efeafb8790fd805082b))
+
+
+### Documentation
+
+* **readme:** lead with humans and agents sharing one file ([#21](https://github.com/mtxr/kevin/issues/21)) ([3b0200b](https://github.com/mtxr/kevin/commit/3b0200b04465998247de70f2346fb4a2cd6393f4))
+* **readme:** remove duplicated paragraph about block processes ([#19](https://github.com/mtxr/kevin/issues/19)) ([a746692](https://github.com/mtxr/kevin/commit/a746692f5bddc6c9f0b76a9fb9815895abd94dc2))
+
 ## [0.4.0](https://github.com/mtxr/kevin/compare/v0.3.0...v0.4.0) (2026-11-26)
 
 
